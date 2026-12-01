@@ -67,3 +67,13 @@ urlpatterns = [
     path('ventas/',      include('ventas.urls',       namespace='ventas')),
     path('reportes/',    include('reportes.urls',     namespace='reportes')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Producción (DEBUG=False): static() no sirve los archivos media, así que
+# se sirven con la vista serve() de Django.
+if not settings.DEBUG:
+    from django.urls import re_path
+    from django.views.static import serve
+    urlpatterns += [
+        re_path(r'^media/(?P<path>.*)$', serve,
+                {'document_root': settings.MEDIA_ROOT}),
+    ]
